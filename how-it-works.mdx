@@ -4,7 +4,7 @@ sidebarTitle: "How It Works"
 description: "Buy, sell, and pay with QR -- how each flow moves through P2P.me, NEAR Intents, and your wallet."
 ---
 
-Every 0xramp transaction moves through three layers: **P2P.me** orchestrates the order and handles fiat payment plus USDC escrow on Base, **NEAR Intents** converts USDC to or from your chosen asset, and **0xramp** ties it together with quotes and status tracking.
+Every 0xramp transaction moves through three layers: **P2P.me** orchestrates the order and handles fiat payment plus USDC escrow on Base, **NEAR Intents** converts USDC to or from your chosen asset, and **0xramp** ties it together with quotes and status tracking. Swaps and bridges can also quote and settle through **Rift**, an additional conversion venue.
 
 ## Buy (fiat to crypto)
 
@@ -16,11 +16,11 @@ Every 0xramp transaction moves through three layers: **P2P.me** orchestrates the
     A payment code appears (Pix QR, UPI ID, Alias, etc.). Pay the exact amount from your bank app. The payment goes to a P2P.me merchant. 0xramp never handles your payment credentials.
   </Step>
   <Step title="Receive your crypto">
-    P2P.me matches your payment and locks USDC in escrow on Base. NEAR Intents converts that USDC into your asset and delivers it to your wallet. This typically takes around 6 minutes.
+    P2P.me matches your payment and locks USDC in escrow on Base. NEAR Intents converts that USDC into your asset and delivers it to your wallet. This typically takes around 6 minutes. A purchase that delivers Base USDC can continue into a Rift conversion to the asset you picked: the conversion target and its final recipient are recorded when the purchase is created, so a later change cannot redirect them. If the flow stops halfway, the USDC stays available in your account.
   </Step>
 </Steps>
 
-{/* SCREENSHOT: The buy flow with country selector showing Brazil flag, amount input field, and the estimated ZEC receive amount with flow summary showing total cost percentage. */}
+{/* SCREENSHOT: The Buy tab in the Buy & sell frame: corridor selected, amount input, quote panel with fee breakdown and the estimated output. */}
 
 ## Sell (crypto to fiat)
 
@@ -36,7 +36,11 @@ Every 0xramp transaction moves through three layers: **P2P.me** orchestrates the
   </Step>
 </Steps>
 
-{/* SCREENSHOT: The sell flow showing the 'You Send' section with ZEC selected, the refund address field with 'Fill from NOIR' button, and the 'You Receive' section with Brazil/Pix key input and quick-select amount buttons. */}
+{/* SCREENSHOT: The Sell tab: 'You Send' with ZEC selected, the refund address field with the 'Fill from NOIR' button, and 'You Receive' with the local payment key input. */}
+
+## Swap & Bridge (no fiat)
+
+[Swap & Bridge](/swap) exchanges assets across chains using NEAR Intents or Rift quotes, with no fiat leg. Fund it from a wallet you connect: the MetaMask or Rabby extension on desktop, the MetaMask app on phones and tablets, or a QR pairing to a desktop app. The connected wallet funds the order and signs each deposit.
 
 ## Pay with QR (pilot)
 

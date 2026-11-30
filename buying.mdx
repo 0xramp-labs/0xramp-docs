@@ -6,7 +6,7 @@ description: "Pay with your local currency (Pix, UPI, QRIS, Alias, Pago Móvil) 
 
 Buy ZEC, NEAR, SOL, ETH, USDC, and other assets by paying with your local currency. 0xramp never holds your funds.
 
-{/* SCREENSHOT: The buy flow with country selector showing Brazil flag, amount input field, and the estimated ZEC receive amount with flow summary showing total cost percentage. */}
+{/* SCREENSHOT: The Buy tab in the Buy & sell frame: corridor selected, amount input, quote panel with fee breakdown and the estimated output. */}
 
 ## Steps
 
@@ -32,7 +32,7 @@ Buy ZEC, NEAR, SOL, ETH, USDC, and other assets by paying with your local curren
     </Warning>
   </Step>
   <Step title="Receive your crypto">
-    Once your payment is matched, the conversion runs and your crypto arrives at the address you provided. The route shows its own time estimate while it converts; delivery typically takes around 6 minutes.
+    Once your payment is matched, the conversion runs and your crypto arrives at the address you provided. The route shows its own time estimate while it converts; delivery typically takes around 6 minutes. A purchase that delivers Base USDC can continue into a Rift conversion to the asset you picked: the conversion target and its final recipient are recorded when the purchase is created, so a later change cannot redirect them. If the flow stops halfway, the USDC stays available in your account.
   </Step>
 </Steps>
 
@@ -42,4 +42,4 @@ Buy ZEC, NEAR, SOL, ETH, USDC, and other assets by paying with your local curren
 
 If something goes wrong, see [Failed Trades](/failed-trades).
 
-*Checked against 0xramp v1.9.5 on 23 Nov 2026 (re-verified for M2 wave 2).*
+*Checked against 0xramp v2.0.2 on 30 Nov 2026.*

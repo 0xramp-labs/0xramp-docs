@@ -1,7 +1,7 @@
 ---
 title: "What is 0xramp"
 sidebarTitle: "Introduction"
-description: "0xramp is a non-custodial on/off-ramp for buying and selling crypto with local fiat via P2P payment rails across 13 corridors."
+description: "0xramp is a non-custodial on/off-ramp for buying and selling crypto with local fiat via P2P payment rails across 12 corridors."
 ---
 
 0xramp is a non-custodial fiat and crypto on/off-ramp built by **0xramp labs**. Buy assets like ZEC, NEAR, SOL, ETH, and USDC by paying with your local currency, or sell crypto and receive fiat directly to your bank account or payment app.
@@ -12,21 +12,23 @@ Your wallet places the order on-chain. 0xramp never holds your funds, keys, or b
 
 ## How it works
 
-Three layers work together:
+Four layers work together:
 
 - **P2P.me** handles identity, KYC, trading limits, fiat payment matching, and USDC escrow on Base.
 - **NEAR Intents** converts USDC to or from your chosen asset on-chain.
+- **Rift** is an additional quote venue for swaps and bridges: quotes are taken beside NEAR Intents and the venue is named beside the quoted amount.
 - **0xramp** provides the interface, live quotes, and order tracking. It does not touch your funds.
 
 ## Key facts
 
 - **Non-custodial.** 0xramp never holds your funds, private keys, or bank credentials.
-- **13 corridors.** BRL (Pix), INR (UPI), IDR (QRIS), ARS (Alias), VES (Pago Móvil) are stable. COP, NGN, ECU, BOB, CUP, PEN, PHP, and KES (M-Pesa) are in alpha.
+- **12 corridors.** BRL (Pix), INR (UPI), IDR (QRIS), ARS (Alias), VES (Pago Móvil) are stable. COP, NGN, ECU, BOB, PEN, PHP, and KES (M-Pesa) are in alpha. Cuba (CUP) is disabled: P2P.me ended its Cuba operations on 25 Nov 2026, and orders already recorded stay readable.
 - **Zcash-first.** ZEC is the default asset. Delivery is to transparent addresses (t-addr) only.
-- **Zero product fees.** 0xramp charges nothing. All fees come from P2P.me and NEAR Intents.
+- **Zero product fees.** 0xramp charges nothing. All fees come from P2P.me and the conversion venues (NEAR Intents, Rift).
+- **Swap & Bridge.** Exchange any supported asset across chains, or move the same asset to another network, from a wallet you connect (MetaMask or Rabby).
 
 <Note>
   0xramp is not P2P.me. P2P.me is the infrastructure layer that owns identity, KYC, merchant matching, and USDC escrow. 0xramp is the product built on top of it.
 </Note>
 
-Powered by **P2P.me** and **NEAR Intents**.
+Powered by **P2P.me**, **NEAR Intents** and **Rift**.

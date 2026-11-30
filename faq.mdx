@@ -16,10 +16,10 @@ description: "Answers to common questions about 0xramp -- login, limits, bank fr
     No. P2P.me is the infrastructure layer (identity, KYC, merchant matching, USDC escrow on Base). 0xramp is the product built on top of it. When you use 0xramp, you interact with P2P.me infrastructure under the hood.
   </Accordion>
   <Accordion title="Where is 0xramp available?">
-    Stable corridors: BRL (Pix), INR (UPI), IDR (QRIS), ARS (Alias), VES (Pago Móvil). Alpha corridors: COP, NGN, ECU, BOB, CUP, PEN, PHP, and KES (M-Pesa). See [Supported Assets](/supported-assets) for the full table and [Corridor status](/corridor-status) for live availability.
+    Stable corridors: BRL (Pix), INR (UPI), IDR (QRIS), ARS (Alias), VES (Pago Móvil). Alpha corridors: COP, NGN, ECU, BOB, PEN, PHP, and KES (M-Pesa). Cuba (CUP) no longer opens new orders: P2P.me ended its Cuba operations on 25 Nov 2026. See [Supported Assets](/supported-assets) for the full table and [Corridor status](/corridor-status) for live availability.
   </Accordion>
   <Accordion title="Does 0xramp charge fees?">
-    No. 0xramp charges zero product fees. All fees come from P2P.me and NEAR Intents and are shown in the quote before you confirm. See [Fees & Quotes](/fees-quotes).
+    No. 0xramp charges zero product fees. All fees come from P2P.me and the conversion venues (NEAR Intents and Rift) and are shown in the quote before you confirm. See [Fees & Quotes](/fees-quotes).
   </Accordion>
 </AccordionGroup>
 
@@ -42,7 +42,7 @@ description: "Answers to common questions about 0xramp -- login, limits, bank fr
     Every order is placed on-chain and signed by your account. That same address holds your P2P.me reputation and trade limits. You sign in with the P2P.me account (smart account): gas-free, no manual signatures. 0xramp never holds your keys or payment details.
   </Accordion>
   <Accordion title="Can I use my own wallet?">
-    Not currently. 0xramp creates your wallet via email or passkey at sign-in. The wallet is compatible with the P2P.me ecosystem, so you can use the same wallet in other P2P apps. See [Getting Started](/getting-started).
+    Yes, for swaps and bridges: connect MetaMask or Rabby and fund the order from your own wallet. Buy, sell and Pay with QR still run from your P2P.me account, created at sign-in with email or passkey. See [Swap & Bridge](/swap) and [Getting Started](/getting-started).
   </Accordion>
   <Accordion title="Does 0xramp store my private key?">
     Never. Your keys remain in your wallet or P2P.me's smart account infrastructure. 0xramp only reads your public address.

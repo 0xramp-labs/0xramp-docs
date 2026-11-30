@@ -20,7 +20,7 @@ The app's available-merchant count is separate. Zero merchants can be a temporar
 
 BUY and SELL use each corridor's local rail from the provider catalog; Nigeria BUY and SELL, for example, use the **NIP transfer** rail under the alpha rollout. Availability always depends on a partner, a valid quote and the account's current limits.
 
-PAY runs as a controlled pilot in 12 corridors. Each corridor accepts its own local QR formats:
+PAY runs as a controlled pilot in 11 corridors. Each corridor accepts its own local QR formats:
 
 | Corridor | PAY formats |
 |---|---|
@@ -32,12 +32,15 @@ PAY runs as a controlled pilot in 12 corridors. Each corridor accepts its own lo
 | Bolivia (BOB) | QR Simple |
 | Nigeria (NGN) | NQR and SPD |
 | Colombia (COP) | Payment QR |
-| Cuba (CUP) | Transfermóvil QR |
 | Ecuador (ECU) | DeUna payment URL |
 | Peru (PEN) | Yape and Plin QR |
 | Philippines (PHP) | QR Ph |
 
 Some formats carry an opaque amount, for example Pago Móvil envelopes and encrypted bank envelopes. Confirm the recipient and the exact bill amount with the merchant before confirming. Kenya does not offer PAY. Supported formats do not certify every bank or device.
+
+## Cuba is disabled
+
+P2P.me ended its Cuba operations on 25 Nov 2026, so 0xramp no longer opens new BUY, SELL or PAY orders in Cuba (CUP). Orders already recorded stay readable and keep their existing checks.
 
 ## Brazil and QR PAY
 

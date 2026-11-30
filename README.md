@@ -13,8 +13,9 @@ This repository is the source of the public docs site (Mintlify). Two audiences:
 | **0xramp** | Product UX, session tracking, status experience |
 | **P2P.me** | Identity, reputation, limits, verification, merchant matching, USDC escrow on Base |
 | **NEAR Intents** | Conversion between Base USDC and the user's asset |
+| **Rift** | Additional quote venue for swaps and bridges |
 
-Orders are placed **on-chain** by the user's P2P.me smart account or a connected wallet (Rabby, Phantom). 0xramp does **not** hold user keys or bank credentials.
+Orders are placed **on-chain** by the user's P2P.me smart account or a connected wallet (Rabby or Phantom for Buy & sell; MetaMask or Rabby for Swap & Bridge). 0xramp does **not** hold user keys or bank credentials.
 
 Live app: [https://www.0xramp.app](https://www.0xramp.app)
 
@@ -23,7 +24,7 @@ Live app: [https://www.0xramp.app](https://www.0xramp.app)
 | Area | Pages |
 |------|-------|
 | Introduction | What is 0xramp, How It Works |
-| Using 0xramp | Buy, Sell, Pay with QR, Swap, Supported Assets |
+| Using 0xramp | Buy, Sell, Pay with QR, Swap & Bridge, Supported Assets |
 | Account | Getting Started, Limits & Verification, Referrals, Activity |
 | Fees | Fees & Quotes |
 | Safety & Support | Failed Trades, Privacy, FAQ, Donation, Contact |

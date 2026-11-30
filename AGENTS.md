@@ -27,10 +27,19 @@ never parses or publishes it.
 
 - Corridors and rails come from the P2P.me country catalog and 0xramp's corridor policy, not
   from memory. Current: **stable** BRL/Pix, INR/UPI, IDR/QRIS, ARS/Alias, VES/Pago Móvil;
-  **alpha** COP, NGN, ECU, BOB, CUP, PEN, PHP; **disabled** MEX. When the app and the docs
+  **alpha** COP, NGN, ECU, BOB, PEN, PHP, KES/M-Pesa; **disabled** MEX and CUP (P2P.me ended
+  Cuba operations 2026-11-25; recorded orders stay readable). When the app and the docs
   disagree, trust the app and fix the docs.
 - Limits and KYC are owned by P2P.me; 0xramp only displays them.
-- Fees: 0xramp charges **zero** product fees. All fees come from P2P.me and NEAR Intents.
+- Fees: 0xramp charges **zero** product fees. All fees come from P2P.me and the conversion
+  venues (NEAR Intents, Rift); there is no 0xramp fee on Rift routes.
+- Swap & Bridge quotes through **Rift** beside NEAR Intents: the venue is named beside the
+  quoted output, Rift prices are indicative (recomputed after the deposit, stated before
+  confirm), 340 reviewed assets at launch with no tokenized stocks, and bridge pairs are
+  native ETH and Circle USDC across Ethereum, Arbitrum, Base, Ink, Robinhood Chain and
+  Polygon. Swap & Bridge wallet connections: MetaMask or Rabby extension (desktop), the
+  MetaMask app (phones/tablets), or QR pairing (desktop app); Max funds from the wallet
+  balance minus a reserved network fee.
 - ZEC delivery is **transparent address (t-addr) only**.
 - If you cannot verify a claim, ask. Never invent numbers, assets, timelines, or behavior.
 

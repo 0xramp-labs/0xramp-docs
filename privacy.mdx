@@ -10,7 +10,7 @@ description: "What 0xramp sees, what it doesn't, and the honest privacy tradeoff
 
 | Data | Visible to 0xramp? |
 |------|-------------------|
-| Your wallet address (EVM) | Yes -- you signed in with it |
+| Your wallet address (EVM) | Yes -- from your P2P.me account or the wallet you connected for swaps and bridges |
 | The destination address you typed | Yes -- the session needs to send there |
 | Order amounts and timestamps | Yes -- stored for reconciliation |
 | Your bank login or Pix/UPI credentials | **No** -- never transmitted or stored |
@@ -24,7 +24,7 @@ description: "What 0xramp sees, what it doesn't, and the honest privacy tradeoff
 - **NEAR Intents:** route, amounts, deposit address.
 - **Zcash:** transparent delivery address and amount (t-addr is public like a Bitcoin address).
 
-Amount and timing can be joined across these three hops by anyone watching all ledgers.
+Amount and timing can be joined across these three hops by anyone watching all ledgers. A swap or bridge quoted through Rift is visible to that venue too.
 
 ## What survives the ramp
 
