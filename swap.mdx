@@ -1,46 +1,84 @@
 ---
-title: "Swap Assets"
-sidebarTitle: "Swap"
-description: "Swap between any supported assets across chains using NEAR Intents. No fiat involved."
+title: "Swap & Bridge"
+sidebarTitle: "Swap & Bridge"
+description: "Exchange any supported asset across chains, or move the same asset to another network, using NEAR Intents or Rift. No fiat involved."
 ---
 
-The Swap panel lets you exchange assets across chains using **NEAR Intents** directly. This is separate from the fiat ramp -- no P2P.me merchant or local currency is involved.
+The **Swap & Bridge** panel exchanges assets across chains directly. It is separate from the fiat ramp: no P2P.me merchant or local currency is involved.
 
-{/* SCREENSHOT: The Swap page showing SEND section (USDC on Base) and RECEIVE section (ZEC on Zcash) with destination address field, and the SWAPS history below showing past swaps with status badges (REFUNDED, DELIVERED). */}
+- **Swap:** trade one asset for a different one, on any supported network.
+- **Bridge:** move the same asset to another network.
+
+{/* SCREENSHOT: The Swap & Bridge frame on a wide desktop: the swap card beside the account and wallet card, SEND (USDC on Base) and RECEIVE (ZEC on Zcash) sections, the quoted output with its venue named beside it, and the connected wallet row with its Max button. */}
+
+## Quote venues
+
+Swaps and bridges quote through **NEAR Intents** and **Rift** routes:
+
+- The venue is named beside the quoted output before you confirm.
+- An order keeps the venues of its accepted quote after a reload.
+- A pair without a common venue cannot start an order.
+
+Rift launches with **340 reviewed assets**. Tokenized stocks are not included at launch. Native ZEC swaps keep running through NEAR Intents.
+
+## Bridge pairs
+
+Bridge moves the same asset between networks. The launch pairs are:
+
+| Asset | Networks |
+|-------|----------|
+| ETH | Ethereum, Arbitrum, Base, Ink, Robinhood Chain |
+| USDC | Ethereum, Arbitrum, Base, Polygon, Ink |
+
+The picker in the app is authoritative. Check it for the current pair list before you send.
+
+## Connect a wallet
+
+Fund the order from a wallet you connect:
+
+- The **MetaMask** or **Rabby** extension on desktop. With both installed, each gets its own button and the request goes only to the one you pick.
+- The installed **MetaMask app** on phones and tablets.
+- A **QR pairing** to an installed desktop app.
+
+The connected wallet funds the order, and each deposit is its own explicit signing step. **Max** enters the largest amount your wallet can fund for the order: it keeps the network fee aside.
+
+## Rift prices are indicative
+
+A Rift quote is an estimate. The final output is recalculated after your deposit lands, and the confirm screen tells you that before you confirm. A finished swap shows the amount it delivered to your destination. 0xramp adds no fee on top of a Rift route.
 
 ## Steps
 
 <Steps>
   <Step title="Select what you send">
-    Choose the asset and origin chain (e.g., USDC on Base). Your balance is shown if connected.
+    Choose the asset and origin network (for example, USDC on Base). Your balance is shown when a wallet is connected. The list shows each ticker with the asset name and issuer beneath it.
   </Step>
   <Step title="Select what you receive">
-    Choose the destination asset and chain (e.g., ZEC on Zcash).
+    Choose the destination asset and network (for example, ZEC on Zcash). Bridge lists only the networks of the asset you picked.
   </Step>
-  <Step title="Enter destination address">
+  <Step title="Enter the destination address">
     Paste the wallet address where you want to receive the output asset. Transactions are irreversible.
   </Step>
-  <Step title="Confirm the swap">
-    Review the quote and confirm. The swap executes through NEAR Intents.
+  <Step title="Confirm">
+    Review the quote and confirm. Each deposit from your connected wallet is its own explicit signing step.
   </Step>
 </Steps>
 
-## Swap history
+## Statuses
 
-Past swaps appear below the form with status badges:
+A swap or bridge in your history shows one of these statuses:
 
 - **Waiting** -- the deposit has not been detected yet.
 - **Converting** -- the deposit is detected and the route is converting.
-- **Delivered** -- the swap completed and the output reached your address.
-- **Refunded** -- the swap failed and the funds were returned to your refund address on the origin network.
-- **Failed** -- the swap failed without a refund record yet; contact support with your order ID.
+- **Delivered** -- the order completed and the output reached your address.
+- **Refunded** -- the order failed and the funds were returned to your refund address on the origin network.
+- **Failed** -- the order failed without a refund record yet; contact support with your order ID.
 - **Incomplete** -- a partial deposit; send the missing amount to the same address.
 - **Expired** -- the reservation expired; nothing was moved.
 
-Each entry links to a block explorer for verification.
+Your full history, with a Bridge filter and a count on each filter, is in [Activity](/activity).
 
 <Note>
-  Swaps use NEAR Intents directly from your browser. The 0xramp server proxies quotes and status but does not custody funds.
+  The 0xramp server proxies quotes and status but does not custody funds. Orders are placed on-chain by your connected wallet or your P2P.me account.
 </Note>
 
-*Checked against 0xramp v1.9.5 on 23 Nov 2026 (re-verified for M2 wave 2).*
+*Checked against 0xramp v2.0.2 on 30 Nov 2026.*

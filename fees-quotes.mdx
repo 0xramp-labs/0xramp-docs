@@ -4,7 +4,7 @@ sidebarTitle: "Fees & Quotes"
 description: "How 0xramp calculates quotes and what fees apply. All shown before you confirm."
 ---
 
-0xramp charges **zero product fees**. All fees come from the underlying integrations (P2P.me and NEAR Intents) and are shown in full before you confirm any order.
+0xramp charges **zero product fees**. All fees come from the underlying integrations (P2P.me, NEAR Intents and Rift) and are shown in full before you confirm any order.
 
 ![App Buy Flow Summary & Fees Screenshot: Simulating a R$1.000 (1,000 BRL) ZEC purchase with a complete summary of the fees being charged and how much you are expected to receive. Full transparency](/images/screenshots/2026-11-24-app-flow-summary.png)
 
@@ -13,7 +13,7 @@ description: "How 0xramp calculates quotes and what fees apply. All shown before
 Every order includes up to three fee components:
 
 - **Fixed fee**: a small flat amount per order. Most noticeable on small orders since it doesn't scale with size.
-- **Asset conversion**: the cost of routing through NEAR Intents to convert USDC to your target asset (or vice versa).
+- **Asset conversion**: the cost of routing through NEAR Intents or Rift to convert USDC to your target asset (or vice versa).
 - **Exchange rate spread**: the difference between the mid-market rate and the rate used in your trade. This compensates P2P.me merchants for providing liquidity.
 
 Larger orders generally have a lower fee percentage because the fixed fee is spread over a bigger amount.
@@ -25,6 +25,8 @@ The quote shown is calculated from market conditions at the moment you enter the
 - The **estimated amount** is what you'd receive if the rate holds.
 - The **actual amount** is determined at settlement.
 - The fiat payout on a sale is labeled as an **estimate** (≈) in the form; the final amount is set by the USDC the conversion actually delivers.
+
+A swap or bridge quote names its venue beside the quoted output. A Rift quote is indicative: the final output is recalculated after your deposit lands, and the confirm screen tells you so before you confirm. 0xramp adds no fee on top of a Rift route.
 
 For most orders the difference is small. During high volatility it may be more noticeable. 0xramp does not guarantee a fixed price between quote and settlement.
 

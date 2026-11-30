@@ -4,9 +4,9 @@ sidebarTitle: "Activity"
 description: "View your order history, filter by type, and access receipts for every trade."
 ---
 
-The **Activity** page shows every order you've placed on 0xramp -- buys, sells, swaps, and open orders.
+The **Activity** page shows every order you've placed on 0xramp -- buys, sells, swaps, bridges, and open orders -- in one list, grouped by day, with open orders first.
 
-{/* SCREENSHOT: The Activity page showing a list of past orders with type badges (SELL, SWAP, BUY), amounts, dates, order IDs, status badges (Transaction completed, Closed, Delivered), and Receipt buttons, with filter tabs at the top. */}
+{/* SCREENSHOT: The Activity list with filter tabs (All, Buys, Sells, Swaps, Bridges, Open) each with a count, rows grouped by day, open orders first, and status badges such as Transaction completed and Delivered. */}
 
 ## Filters
 
@@ -15,8 +15,11 @@ Use the tabs at the top to filter:
 - **All** -- every order
 - **Buys** -- fiat to crypto orders
 - **Sells** -- crypto to fiat orders
-- **Swaps** -- NEAR Intents asset swaps
+- **Swaps** -- asset swaps across chains
+- **Bridges** -- the same asset moved to another network
 - **Open** -- orders still in progress
+
+Each filter shows its count.
 
 ## Order statuses
 
@@ -25,10 +28,10 @@ Status text depends on the order type:
 | Type | Finished | Stopped |
 |------|----------|---------|
 | Buy, Sell | Transaction completed | Transaction cancelled, Attempt expired, Transaction refunded, Transaction failed |
-| Swap | Delivered | Closed |
+| Swap, Bridge | Delivered | Closed |
 | Pay with QR (pilot) | Payment confirmed | Payment cancelled, Payment expired, Payment needs attention |
 
-A buy or sell in progress shows its current stage, for example Transaction in progress, Purchase route reserved or Waiting for asset deposit. An open swap shows Waiting. The swap panel history uses the full badge set listed in [Swap](/swap). A sell receipt labels what you sold **Sold** and your payout **Received**.
+A buy or sell in progress shows its current stage, for example Transaction in progress, Purchase route reserved or Waiting for asset deposit. An open swap or bridge shows Waiting. The full badge set is listed in [Swap & Bridge](/swap). A sell receipt labels what you sold **Sold** and your payout **Received**.
 
 ## Receipts
 
