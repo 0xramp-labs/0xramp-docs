@@ -34,21 +34,17 @@ Navigation and site config live in [`docs.json`](./docs.json).
 
 ## Local preview and verification
 
-Use the mise-pinned Node (per [`AGENTS.md`](./AGENTS.md)):
+The toolchain (Node 24, the ceiling Mintlify supports, and the `mint` CLI) is pinned in
+[`.mise.toml`](./.mise.toml). [mise](https://mise.jdx.dev) installs it automatically, and
+Renovate ([`renovate.json5`](./renovate.json5)) keeps the pins fresh with a 7-day release
+backoff.
 
 ```bash
-mise exec node@24.18.1 -- mint dev            # local preview
-mise exec node@24.18.1 -- mint broken-links    # link check
+mise run dev     # local preview, http://localhost:3000
+mise run check   # link check
 ```
 
-If that Node version is not installed, mint also runs through npx on Node 24 (the fallback used for the M2 review waves):
-
-```bash
-npx mint@4.3.84 broken-links
-npx mint@4.3.4 dev --port 4444
-```
-
-`broken-links` must print no broken links, and `dev` must serve the changed pages, before a change merges.
+`check` must print no broken links, and `dev` must serve the changed pages, before a change merges.
 
 ## Publishing
 
@@ -62,7 +58,7 @@ Dashboard: https://app.mintlify.com
 
 1. Branch from main
 2. Edit or add .mdx pages; update docs.json if you change navigation
-3. Run `mint dev` and verify locally
+3. Run `mise run dev` and verify locally
 4. Open a PR to main
 
 ## Guidelines
