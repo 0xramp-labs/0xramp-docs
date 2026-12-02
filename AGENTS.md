@@ -12,11 +12,13 @@ Public docs site for **0xramp**, a non-custodial fiat ↔ crypto on/off-ramp, bu
 
 ## Commands
 
-Node 26 is installed by default but Mintlify only supports ≤24. Use the mise-pinned Node:
+`.mise.toml` pins the toolchain: Node 24 (Mintlify supports ≤ 24) and the `mint` CLI.
+mise installs the pinned tools automatically. Renovate (`renovate.json5`) keeps the pins
+fresh; do not hand-maintain version numbers.
 
 ```bash
-mise exec node@24.18.1 -- mint dev            # local preview, http://localhost:3000
-mise exec node@24.18.1 -- mint broken-links   # link check
+mise run dev     # local preview, http://localhost:3000
+mise run check   # link check
 ```
 
 `sources/` holds scraped reference pages (`sources/**`) and `tmp/` holds internal working
@@ -84,8 +86,8 @@ never parses or publishes it.
 ## Verification before handoff
 
 ```bash
-mise exec node@24.18.1 -- mint broken-links   # must print: no broken links found
-mise exec node@24.18.1 -- mint dev            # must boot; spot-check changed pages
+mise run check   # must print: no broken links found
+mise run dev     # must boot; spot-check changed pages
 ```
 
 ## Git

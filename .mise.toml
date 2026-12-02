@@ -1,0 +1,12 @@
+# Toolchain for the docs site. Renovate (renovate.json5) keeps these pins fresh.
+[tools]
+node = "24" # major pinned: Mintlify supports <= 24; security patches land via the range
+"npm:mint" = "4.3.90" # exact pin: mint releases several times a day, bumps must be deliberate
+
+[tasks.dev]
+description = "serve the docs locally, http://localhost:3000"
+run = "mint dev"
+
+[tasks.check]
+description = "verify the docs for broken links"
+run = "mint broken-links"

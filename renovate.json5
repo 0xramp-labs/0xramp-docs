@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  // Only manage the toolchain in .mise.toml. There is no package.json in this repo.
+  "enabledManagers": ["mise"],
+  // Supply-chain backoff: never propose a release younger than 7 days.
+  "minimumReleaseAge": "7 days",
+  "timezone": "America/Sao_Paulo",
+  "schedule": ["before 5am on Monday"],
+  "packageRules": [
+    {
+      // Mintlify supports Node <= 24. A major bump would break the docs toolchain.
+      "matchDepNames": ["node"],
+      "matchPackageNames": ["node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      // mint CLI: bump the exact pin. Patches auto-merge after the 7-day backoff,
+      // minors and majors wait for review.
+      "matchPackageNames": ["mint", "npm:mint"],
+      "rangeStrategy": "bump",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "platformAutomerge": true
+    }
+  ]
+}
