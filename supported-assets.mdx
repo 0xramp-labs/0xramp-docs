@@ -1,28 +1,115 @@
 ---
 title: "Supported Assets and Corridors"
 sidebarTitle: "Supported Assets"
-description: "Full list of supported crypto assets, networks, and fiat corridors with their current status."
+description: "Supported crypto assets, networks, and fiat corridors with their current status."
 ---
 
 ## Crypto assets
 
-| Asset | Symbol | Network | Notes |
-|-------|--------|---------|-------|
-| Zcash | ZEC | Zcash | Transparent addresses (t-addr) only for delivery |
-| NEAR | NEAR | NEAR Protocol | |
-| Solana | SOL | Solana | |
-| Ether | ETH | Ethereum | |
-| Bitcoin | BTC | Bitcoin | |
-| Avalanche | AVAX | Avalanche C-Chain | |
-| USD Coin | USDC | Base | ERC-20 on Base network |
-| NEAR Intents catalog | Various | Multiple | Additional assets available via NEAR Intents |
-| Rift catalog | Various | Multiple | 340 reviewed assets at launch for swaps and bridges; tokenized stocks are not included |
+| Asset | Symbol | Notes |
+|-------|--------|-------|
+| Bitcoin | BTC | |
+| Ethereum | ETH | |
+| Tether | USDT | |
+| BNB | BNB | |
+| USD Coin | USDC | Settlement asset on Base |
+| XRP | XRP | |
+| Solana | SOL | |
+| TRON | TRX | |
+| Hyperliquid | HYPE | Swap & bridge only |
+| Zcash | ZEC | Transparent addresses (t-addr) only for delivery |
+| Dogecoin | DOGE | |
+| Sky Dollar | USDS | Swap & bridge only |
+| Chainlink | LINK | |
+| Cardano | ADA | |
+| Ethena USDe | USDe | |
+| Stellar | XLM | |
+| Dai | DAI | |
+| Bitcoin Cash | BCH | |
+| NEAR Protocol | NEAR | |
+| Litecoin | LTC | |
+| Uniswap | UNI | |
+| Tether Gold | XAUT | |
+| Avalanche | AVAX | |
+| Ripple USD | RLUSD | Swap & bridge only |
+| Gram (prev. Toncoin) | GRAM | |
+| Sui | SUI | |
+| Global Dollar | USDG | |
+| USD1 | USD1 | |
+| Ondo US Dollar Yield | USDY | Swap & bridge only |
+| PayPal USD | PYUSD | Swap & bridge only |
+| Shiba Inu | SHIB | |
+| OKB | OKB | |
+| Falcon USD | USDf | |
+| United Stables | U | Swap & bridge only |
+| Rain | RAIN | Swap & bridge only |
+| Aave | AAVE | |
+| USDD | USDD | Swap & bridge only |
+| Pepe | PEPE | |
+| Ethena | ENA | Swap & bridge only |
+| Venice Token | VVV | |
+| Aster | ASTER | |
+| Morpho | MORPHO | Swap & bridge only |
+| Open USD | OUSD | Swap & bridge only |
+| Arbitrum | ARB | |
+| POL (ex-MATIC) | POL | |
+| GHO | GHO | Swap & bridge only |
+| Usual USD | USD0 | Swap & bridge only |
+| EURC | EURC | Swap & bridge only |
+| TrueUSD | TUSD | Swap & bridge only |
+| Ether.fi | ETHFI | Swap & bridge only |
+
+Assets are ranked by market cap. **NEAR Intents** converts USDC to or from your asset on buys, sells, swaps and bridges, and its catalog holds more than this table. **Rift** adds a reviewed catalog of 340 assets at launch for swaps and bridges, without tokenized stocks. Assets marked **Swap & bridge only** are Rift-only. See [Swap & Bridge](/swap).
 
 <Warning>
   For ZEC delivery, use a transparent address starting with `t`. Shielded addresses (starting with `z` or `u`) are not supported. After receiving ZEC, you can shield it in your own wallet.
 </Warning>
 
 The asset list may expand. Check [0xramp.app](https://www.0xramp.app) for the latest.
+
+## Networks
+
+| Network | Notes |
+|---------|-------|
+| Abstract | |
+| ADI | |
+| Aleo | |
+| Aptos | |
+| Arbitrum | |
+| Avalanche | |
+| Base | USDC settlement network |
+| Berachain | |
+| Bitcoin | |
+| Bitcoin Cash | |
+| BNB Chain | |
+| Cardano | |
+| Dash | |
+| Dogecoin | |
+| Ethereum | |
+| Fogo | |
+| Gnosis | |
+| Hyperliquid | |
+| Ink | Swap & bridge only |
+| Litecoin | |
+| Monad | |
+| Movement | |
+| NEAR | |
+| Optimism | |
+| Plasma | |
+| Polygon | |
+| Robinhood Chain | |
+| Scroll | |
+| Solana | |
+| Starknet | |
+| Stellar | |
+| Sui | |
+| TON | |
+| Tron | |
+| X Layer | |
+| XRP Ledger | |
+| Zcash | Transparent addresses (t-addr) only for delivery |
+
+Every asset is delivered to, or accepted from, one of these networks. The chain picker in the app is authoritative: if a network is missing or named differently, trust the app.
 
 ## Fiat corridors
 
@@ -37,18 +124,20 @@ The asset list may expand. Check [0xramp.app](https://www.0xramp.app) for the la
 | Alpha | NGN | Nigerian Naira | Transfer |
 | Alpha | ECU | Ecuadorian currency | Transfer |
 | Alpha | BOB | Bolivian Boliviano | Transfer |
-| Disabled | CUP | Cuban Peso | -- |
 | Alpha | PEN | Peruvian Sol | Transfer |
 | Alpha | PHP | Philippine Peso | Transfer |
 | Alpha | KES | Kenyan Shilling | M-Pesa |
 | Disabled | MEX | Mexican Peso | -- |
+| Disabled | CUP | Cuban Peso | -- |
 
-**Stable** corridors are fully operational. **Alpha** corridors are live on mainnet but start with small amounts -- treat them as early-access. A **disabled** corridor does not open new orders. Cuba (CUP) was disabled on 25 Nov 2026 when P2P.me ended its Cuba operations; orders already recorded stay readable. The country list in the app comes from the P2P.me settlement protocol; if a corridor is missing or marked differently, trust the app.
+**Stable** corridors are fully operational. **Alpha** corridors are live on mainnet but start with small amounts (treat them as early-access). A **disabled** corridor does not open new orders. Cuba (CUP) was disabled on 25 Nov 2026 when P2P.me ended its Cuba operations; orders already recorded stay readable. The country list in the app comes from the P2P.me settlement protocol; if a corridor is missing or marked differently, trust the app.
 
-{/* SCREENSHOT: The country/payment rail dropdown showing available corridors with flags. */}
+![App Screenrecording: list of all supported fiat currencies and corridors](/images/screenshots/2026-12-02-app-fiat-corridors.gif)
 
 ## Address safety
 
 - **Copy-paste your address.** Never type it manually.
 - **Match asset and network.** USDC on 0xramp settles on Base. Sending Base USDC to an Ethereum-only wallet will lose funds.
 - **Transactions are irreversible.** There is no recovery mechanism.
+
+*Assets, networks, and corridors checked against 0xramp v2.0.2 and its live catalogs on 2 Dec 2026. Market cap ranking from CoinGecko.*
