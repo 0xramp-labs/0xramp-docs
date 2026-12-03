@@ -1,22 +1,22 @@
 ---
 title: "Pay with QR"
 sidebarTitle: "Pay with QR"
-description: "Pay a local QR bill with ZEC. A partner merchant settles it in local currency. Pilot feature -- start with small amounts."
+description: "Pay a local QR bill with ZEC. A partner merchant settles it in local currency. Pilot feature. Start with small amounts."
 ---
+
+Pay with QR lets you pay a local QR bill (Pix, UPI, etc.) with ZEC. You send ZEC, it converts to USDC on Base, and a partner merchant pays the bill's QR in local currency from their own account. Your bank is never involved.
+
+![App Screenshot: Pay with QR Code, BRL from ZEC](/images/screenshots/2026-12-03-app-pay-qr.png)
 
 <Warning>
   Pay with QR is a **pilot feature**. Pilot describes rollout maturity; it does not mean the service is degraded or has a recorded incident. Check [corridor status](/corridor-status) for operational availability. Start with small amounts and report issues via [Telegram](https://t.me/zeroxramp).
 </Warning>
 
-Pay with QR lets you pay a local QR bill (Pix, UPI, etc.) with ZEC. You send ZEC, it converts to USDC on Base, and a partner merchant pays the bill's QR in local currency from their own account. Your bank is never involved.
-
-{/* SCREENSHOT: The Pay with QR page showing the 3-step progress (Amount to pay -> Pay -> Merchant QR), payment country selector set to Brazil, amount R$27, estimated ZEC send amount, and the refund address field with 'Fill from NOIR' button. */}
-
 ## Steps
 
 <Steps>
   <Step title="Select country and amount">
-    Open the **Pay** tab in [0xramp.app](https://www.0xramp.app). Choose your payment country and enter the fiat amount you want to pay. The app shows how much ZEC you need to send.
+    Open the **Pay** tab in [0xramp.app](https://www.0xramp.app/pay). Choose your payment country and enter the fiat amount you want to pay. The app shows how much ZEC you need to send.
     In Brazil, confirm that the merchant can provide a **static Pix QR before sending ZEC**. Dynamic Pix is unavailable. Other corridors have their own supported formats and pilot limits; check [corridor status](/corridor-status).
   </Step>
   <Step title="Provide a refund address">
