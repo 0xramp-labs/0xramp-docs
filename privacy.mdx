@@ -1,48 +1,65 @@
 ---
 title: "Privacy"
 sidebarTitle: "Privacy"
-description: "What 0xramp sees, what it doesn't, and the honest privacy tradeoffs of using a non-custodial ramp."
+description: "Who can see what when you buy, sell or pay with 0xramp, and how long 0xramp keeps your records."
 ---
 
-0xramp is non-custodial: at no point does 0xramp hold both your funds and your keys. But the ramp is not a privacy protocol. Here's what that means in practice.
+0xramp is non-custodial: it never holds your funds or your keys. That doesn't make it a privacy protocol. The merchant on the other side of the trade, 0xramp and the public chains each see part of every order. This page shows who sees what.
 
 ## What 0xramp sees
 
 | Data | Visible to 0xramp? |
 |------|-------------------|
 | Your wallet address (EVM) | Yes -- from your P2P.me account or the wallet you connected for swaps and bridges |
-| The destination address you typed | Yes -- the session needs to send there |
+| The destination address you enter | Yes -- 0xramp needs it to deliver |
 | Order amounts and timestamps | Yes -- stored for reconciliation |
-| Your bank login or Pix/UPI credentials | **No** -- never transmitted or stored |
+| Your bank or payment-app credentials | **No** -- never sent or stored |
 | Your private key or seed phrase | **No** -- never leaves your wallet |
-| Your sell payout key (plaintext) | **No** -- encrypted in your browser to the merchant; 0xramp stores only a hash |
+| Your payout key or the bill QR, in plain text | **No** -- your browser encrypts it first; 0xramp stores only ciphertext it can't read |
 | Your KYC documents | **No** -- handled by P2P.me via zero-knowledge proofs |
+
+## Who sees what in each flow
+
+Every flow has a fiat leg, and that leg is only as private as the banking system behind it. A P2P.me merchant sends or receives a normal bank payment, so they see whatever the banks show them.
+
+| | Buy | Sell | Pay with QR (pilot) |
+|---|---|---|---|
+| **The merchant sees** | A bank payment from your account, with the sender details your bank shows (such as name and account identifier), the amount and the time. | Your payout key (Pix key, UPI ID, etc.), the amount and the time. They need the key to pay you, and their bank keeps a record of the payment. | The partner merchant pays the bill, so they see the bill QR, the amount and the time. The business you're paying sees a payment from the partner's account, not from yours, and nothing about your ZEC. |
+| **0xramp stores** | The order: amounts, timestamps and delivery address. For the fraud check, 0xramp's server sends your device details and IP address to P2P.me and keeps the result. | The order, and your payout key as ciphertext only. Your browser encrypts the key before sending it, and 0xramp can't decrypt it. | The order, and the bill QR as ciphertext only, plus a commitment that ties the payment to that exact QR and amount. |
+| **Public on-chain** | The escrow amount and time on Base, the NEAR Intents conversion, and the delivery to your address (for ZEC, a t-addr and the amount). | Your deposit and its conversion through NEAR Intents, and the escrow on Base. Your payout key sits on the escrow order as ciphertext encrypted to the merchant. | Your ZEC deposit, its conversion to USDC, and the escrow on Base. The bill QR sits on the escrow order as ciphertext encrypted to the partner merchant. |
+
+Encryption keeps your payout key away from 0xramp and from anyone reading the chain. It can't hide the key from the merchant who pays it: they need it to send the money, and it ends up in their bank records anyway. Buy works the same way in reverse: you pay the merchant's key from your bank, and they see the payment arrive. 0xramp is not part of that payment.
+
+## How long 0xramp keeps your records
+
+0xramp keeps order records (amounts, timestamps, status, addresses and encrypted payout data) for as long as the service runs. Nothing deletes them automatically today. If that changes, this page will say so. Records on Base, NEAR and Zcash are permanent.
+
+## Proof if a settlement is disputed
+
+Each side keeps its own evidence:
+
+- **You:** your bank or payment-app statement for the fiat leg, the transaction hash for the crypto leg, and the order ID in [Activity](/activity).
+- **The merchant:** their own bank records of the payment they sent or received.
+- **0xramp:** the order record and the escrow state on Base.
+
+A completed escrow alone doesn't prove that the bank payment arrived. Check your statement when you receive, and confirm with the merchant when you pay. [Failed Trades](/failed-trades) lists what to send support.
 
 ## What is public on-chain
 
-- **Base:** order amount, timestamps, signing address, NEAR deposit address.
-- **NEAR Intents:** route, amounts, deposit address.
-- **Zcash:** transparent delivery address and amount (t-addr is public like a Bitcoin address).
+- **Base:** order amount, timestamps, signing address and NEAR deposit address. On Buy, the order's on-chain recipient is that NEAR deposit address, not your ZEC address.
+- **NEAR Intents:** route, amounts and deposit address.
+- **Zcash:** transparent delivery address and amount. A t-addr is public, like a Bitcoin address.
 
-Amount and timing can be joined across these three hops by anyone watching all ledgers. A swap or bridge quoted through Rift is visible to that venue too.
+Anyone watching all three ledgers can link these hops by amount and timing. Rift also sees the swaps and bridges quoted through it.
 
-## What survives the ramp
+## Shielding, refunds and verification
 
-- No 0xramp custody of keys or fiat.
-- Sell payout key is encrypted to the merchant, not stored in the clear.
-- Buy destination is chosen by you; P2P.me's on-chain recipient is the NEAR deposit, not your ZEC address.
-- After you receive ZEC, shielding is your wallet's job (`z_shieldcoinbase` or t-to-z send).
-- ZEC refunds -- a failed conversion or a cancelled Pay with QR -- go to the transparent refund address you provided.
-
-## What does not survive
-
-- **Identity on the fiat rail.** Above P2P.me base limits you are in their verification system. Even inside base limits, the merchant who received your payment saw a real-world transaction.
-- **Public metadata on Base and NEAR.** Amount, timestamps, signing address are on-chain.
-- **Transparent ZEC delivery.** The t-addr and value are on the Zcash chain.
-- **Timing.** Fiat settle, Intents swap, t-addr payment happens in a short window. Size plus time is a fingerprint.
+- Shielding is up to your wallet. After delivery, send the ZEC from your t-addr to a shielded address.
+- ZEC refunds (a failed conversion or a cancelled Pay with QR) go to the transparent refund address you gave, so they're public too.
+- Higher limits need P2P.me verification. See [Limits and verification](/limits-verification).
 
 <Note>
-  If your threat model is "I do not want 0xramp holding my ZEC," we match that. If your threat model is "the buy must be unlinkable from my Pix payment to a z-addr," we do not provide that. Use a t-addr you control, then shield, and do not treat the ramp itself as a privacy protocol.
+  If you don't want a service holding your ZEC, 0xramp fits: it never does. If you need your bank payment to be unlinkable from your shielded address, 0xramp can't give you that. Receive to a t-addr you control, shield from there, and don't treat the ramp as a privacy protocol.
 </Note>
 
 For P2P.me's privacy practices, see [p2p.me](https://p2p.me).
