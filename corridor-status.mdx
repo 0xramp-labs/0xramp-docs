@@ -9,6 +9,8 @@ This page [**(/status)**](https://0xramp.app/status) records the scope and limit
 
 ## Read the status
 
+Configured corridor coverage describes the products and corridors that are set up. Observed operational health comes from the current review. Configuration counts do not imply provider or corridor health.
+
 - **Live:** the product is enabled for the corridor, with no operational incident recorded in the current review. Availability still depends on a merchant, a valid quote and your account's requirements.
 - **Degraded:** an operational problem is recorded for the product and corridor. Read the reason and affected scope.
 - **Paused:** the product is not offered, disabled by policy or suspended by the operator. Existing operations still need status tracking and support.
@@ -52,7 +54,7 @@ Each PAY corridor has supported formats and specific limitations. A recognised Q
 
 ## Evidence and updates
 
-A status review records enabled products, supported formats and current incidents. It does not certify every bank or device. [Live activity methodology](/metrics-methodology) explains how historical settlements are counted; those totals do not establish universal present-day coverage.
+A status review records enabled products, supported formats and current incidents. It does not certify every bank or device. If a refresh fails, the app hides configured counts instead of presenting them as fresh observations. [Live activity methodology](/metrics-methodology) explains how historical settlements are counted; those totals do not establish universal present-day coverage.
 
 **0xramp maintainers** own status updates. They review the page at least weekly and after reported incidents. Each review expires within seven days. A new timestamp must follow an actual review, not merely a page refresh. A stale review stays visible in the app and at the public status endpoint until maintainers publish a new one; read the review date, not the page's presence, before funding.
 

@@ -17,6 +17,8 @@ Selling is a two-leg process:
 
 If the merchant leg fails, the USDC stays in your P2P.me account on Base. You can withdraw it or use it for another trade.
 
+The collapsed **P2P.me** card keeps USDC visible. Expand it to view your P2P.me balance, deposits, and withdrawals.
+
 Before you send, the sale checks that a payout route exists. If none is available, you can cancel the unfunded sale and free your balance -- even after reloading. A sale that may already have reached your wallet continues through recovery instead.
 
 While the sale runs, the app shows a timeline of automatic steps. A sale funded with another asset names the legs on the timeline: waiting for your deposit, then converting, with the route's own time estimate while it converts. A route that fails is drawn as a stopped step, and the asset returns to your refund address on its origin network.
@@ -38,7 +40,7 @@ While the sale runs, the app shows a timeline of automatic steps. A sale funded 
     </Warning>
   </Step>
   <Step title="Review the quote">
-    Review the fiat amount you'll receive, the fee breakdown, and the exchange rate. The payout is labeled as an **estimate** (≈) in the form; the final amount is set by the USDC the conversion actually delivers. Confirm to place the order on-chain.
+    For a conversion-backed sale, the app shows the source-asset amount and the estimated USDC output before conversion. The estimated USDC is separate from the local-currency quote and does not confirm that the sale is complete. Review the fiat amount you'll receive, the fee breakdown, and the exchange rate. The payout is labeled as an **estimate** (≈) in the form; the final amount is set by the USDC the conversion actually delivers. Confirm to place the order on-chain.
   </Step>
   <Step title="Send crypto to the deposit address">
     The app shows a deposit address and exact amount. Send that precise amount from your wallet.
@@ -54,4 +56,4 @@ While the sale runs, the app shows a timeline of automatic steps. A sale funded 
 
 If something goes wrong, see [Failed Trades](/failed-trades).
 
-*Checked against 0xramp v2.0.5 on 04 Dec 2026.*
+*Checked against 0xramp v2.2.0 on 18 Dec 2026.*
