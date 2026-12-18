@@ -15,22 +15,23 @@ Pay with QR lets you pay a local QR bill (Pix, UPI, etc.) with ZEC. You send ZEC
 ## Steps
 
 <Steps>
-  <Step title="Select country and amount">
-    Open the **Pay** tab in [0xramp.app](https://www.0xramp.app/pay). Choose your payment country and enter the fiat amount you want to pay. The app shows how much ZEC you need to send.
+  <Step title="Select market and amount">
+    Open the **Pay** tab in [0xramp.app](https://www.0xramp.app/pay). Choose your payment market. Enter the merchant's fiat bill amount to calculate the ZEC you need to send. Alternatively, enter an exact ZEC amount to derive the merchant bill from the route's guaranteed output. The merchant amount updates when you change the ZEC amount. The exact-ZEC input uses strict decimal and unit handling and is not silently rounded upward. Wallet and network fees are separate from the merchant amount.
     In Brazil, confirm that the merchant can provide a **static Pix QR before sending ZEC**. Dynamic Pix is unavailable. Other corridors have their own supported formats and pilot limits; check [corridor status](/corridor-status).
   </Step>
   <Step title="Provide a refund address">
     Enter a transparent ZEC address for a refund of the conversion leg. Use **Fill from NOIR** if you have Noir Wallet connected. The address and any ZEC refund are public on the Zcash chain.
   </Step>
   <Step title="Send ZEC">
-    Send the exact ZEC amount shown to the deposit address. This funds the PAY order.
+    Send the exact ZEC amount shown to the deposit address to fund the PAY order. Selecting **I already sent it** only begins tracking. It does not prove wallet submission, network detection, conversion, or merchant settlement.
   </Step>
   <Step title="Wait for a partner, then read the merchant QR">
     Once ZEC is converted and a partner accepts, scan, upload or paste the merchant's payment QR. Check the recipient, exact bill amount and final cost before confirming. The app rejects a QR with a different verifiable amount. For formats with an opaque amount, confirm it directly with the merchant. The Pay panel tells you when the ZEC has converted (**ZEC converted**) and whether the merchant still needs to be paid.
   </Step>
   <Step title="Track the payment and any recovery">
-    A partner merchant pays in local currency from their own account. Keep the payment open until its status is reconciled and confirm receipt with the merchant. A completed escrow record alone is not independent bank-receipt evidence.
-    Closing the payment window does not cancel the payment; resume it in **Pay** or **Activity**. An unfunded reservation can be cancelled, which closes it: do not send ZEC to its deposit address afterwards. A reservation that is not funded in time expires the same way. If ZEC was already on its way when you cancelled, the payment resumes on its own and shows in **Activity**.
+    A partner merchant pays in local currency from their own account. Network detection, ZEC conversion and merchant payment are separate stages. An earlier stage does not prove that a later stage has completed. Keep the payment open until its status is reconciled and confirm receipt with the merchant. A completed escrow record alone is not independent bank-receipt evidence.
+    Closing the payment window does not cancel an active payment; resume it in **Pay** or **Activity**. Completed receipts remain in **Activity**. Reopening a completed payment in **Pay** creates a fresh payment in the selected market; it does not resume the completed payment. Changing the market does not carry over the previous amount or payment instructions.
+    An unfunded reservation can be cancelled, which closes it: do not send ZEC to its deposit address afterwards. A reservation that is not funded in time expires the same way. If ZEC was already on its way when you cancelled, the payment resumes on its own and shows in **Activity**.
     Recovery depends on the stage. A failed conversion may return ZEC to your refund address. After conversion, recovered funds can remain as USDC on Base; cancelling PAY does not automatically convert them back to ZEC. Follow the payment status and check the available account balance before trying again. See [Privacy](/privacy).
   </Step>
 </Steps>
@@ -41,4 +42,4 @@ Pay with QR lets you pay a local QR bill (Pix, UPI, etc.) with ZEC. You send ZEC
 
 For details on how the underlying protocol works, see the [Zcash forum post](https://forum.zcashcommunity.com/t/introducing-0xramp-non-custodial-zec-local-fiat-pix-and-more-for-emerging-markets/57215).
 
-*Checked against 0xramp v2.0.5 on 04 Dec 2026.*
+*Checked against 0xramp v2.2.0 on 18 Dec 2026.*
